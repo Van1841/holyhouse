@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🩸 HOLY HOUSE 🩸
+#  HOLY HOUSE 
 
 **Some doors only lock from the inside.**
 
