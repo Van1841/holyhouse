@@ -1,4 +1,5 @@
 /** Every full-screen menu: warning, title, settings, pause, journal, endings. */
+import { pianoHTML } from './piano.js';
 import { STORY, storyPage } from './story.js';
 import { settings, saveSettings, tierName, isTouchDevice } from '../core/settings.js';
 import { QUALITY, LEVELS } from '../config.js';
@@ -267,6 +268,10 @@ export class Menus {
   storybook(page) {
     const last = page === STORY.length - 1;
     this.screen('storybook', `${storyPage(page)}<div class="row">${page ? this.btn('Back', 'storyPrev') : ''}${last ? '' : this.btn('Turn the page', 'storyNext', 'primary')}${this.btn('Close', 'closeJournal', last ? 'primary' : '')}</div>`);
+  }
+
+  piano(touch) {
+    this.screen('piano', `${pianoHTML(touch)}<div class="row">${this.btn('Get up', 'closeJournal', 'primary')}</div>`);
   }
 
   journal(entries) {

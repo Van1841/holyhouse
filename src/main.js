@@ -19,6 +19,7 @@ import { Game } from './game.js';
 import { LastCandle } from './minigames/lastCandle.js';
 import { LEVELS } from './config.js';
 import { Voice } from './core/voice.js';
+import { bindPiano } from './ui/piano.js';
 import { TitleHall } from './ui/titleHall.js';
 
 class App {
@@ -64,6 +65,8 @@ class App {
         const next = this.storyPage + turn;
         if (turn && next >= 0 && next < STORY.length) return this.openStory(next);
       }
+      // at the piano those letters are notes: only Esc gets up
+      if (this.menus.current === 'piano' && e.code !== 'Escape') return;
       if (e.code === 'Escape' || e.code === 'KeyP' || e.code === 'KeyJ' || e.code === 'Tab') {
         // give the same keys a way back out of pause and journal
         if (this.state === 'journal' && !e.repeat) {
@@ -271,6 +274,17 @@ class App {
     this.storyPage = page;
     this.audio.play('paper', { volume: 0.9 });
     this.menus.storybook(page);
+  }
+
+  /** Sit down at the piano. Like her book, it holds the night still. */
+  openPiano() {
+    this.journalFrom = this.state;
+    this.state = 'journal';
+    this.input.enabled = false;
+    this.input.release();
+    this.input.unlock();
+    this.menus.piano(this.input.touch);
+    bindPiano(this.menus.el, this.audio);
   }
 
   closeJournal() {

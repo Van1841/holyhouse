@@ -420,6 +420,20 @@ const SYNTH = {
   drip(sr) {
     return normalise(make(sr, 0.18, (t) => Math.sin(TAU * (700 + 2600 * t) * t) * env(t, 0.002, 0.03)), 0.5);
   },
+  /** One struck string at middle C; the playback rate picks the note. */
+  piano(sr) {
+    const hp = highpass(sr, 900);
+    // partials: [multiple, loudness, how long it rings]
+    const parts = [[1, 1, 1.1], [2.003, 0.5, 0.7], [3.008, 0.28, 0.45], [4.016, 0.16, 0.3], [5.03, 0.08, 0.2], [6.05, 0.05, 0.14]];
+    return normalise(
+      make(sr, 2.8, (t) => {
+        let s = hp(noise()) * env(t, 0.001, 0.006) * 0.35;
+        for (const [m, a, d] of parts) s += Math.sin(TAU * 261.63 * m * t) * a * Math.exp(-t / d);
+        return s * Math.min(1, t * 400) * Math.min(1, (2.8 - t) * 3);
+      }),
+      0.6,
+    );
+  },
   /** An original 3/4 lullaby in A minor for Rosie's music box. */
   music_box(sr) {
     const N = { E4: 329.63, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Gs4: 415.3, G5: 783.99, A5: 880 };

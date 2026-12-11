@@ -104,7 +104,11 @@ function music(m) {
   lamp(m, 'music', 's', 14, 2.3);
   candle(b, g, m.lights, { x: 17.4, y: Y + 1.02, z: -8.4, room: 'music' });
   m.wallDecal('music', 'n', 19.4, 2.4, decals.words('SING FOR ME'), 2.1, 0.52, 0.05);
-  m.spot('piano', { room: 'music', x: 18, y: Y + 1.12, z: -8.1, radius: 0.5, label: 'Look inside the piano', clue: 'WHERE THE KEYS ARE BLACK AND WHITE' });
+  // play it from the keyboard end; search it round at the tail
+  const [kx, , kz] = p.at(0, 0, 0.55);
+  m.interact({ id: 'playpiano', room: 'music', pos: new THREE.Vector3(kx, Y + 0.95, kz), radius: 0.5, prompt: 'Play the piano', use: () => m.hooks.use('piano') });
+  const [tx, , tz] = p.at(0.1, 0, -0.75);
+  m.spot('piano', { room: 'music', x: tx, y: Y + 1.18, z: tz, radius: 0.45, label: 'Look inside the piano', clue: 'WHERE THE KEYS ARE BLACK AND WHITE' });
   m.pickup('battery', 'music', 13.5, Y + 0.72, -11.2);
 }
 

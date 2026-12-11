@@ -248,6 +248,7 @@ export class Game {
         this.ghost.hearNoise(arg.center, 7);
       } else if (what === 'door-leaf') this.swingOpen(arg);
       else if (what === 'story') this.app.openStory();
+      else if (what === 'piano') this.app.openPiano();
       else if (what === 'front') this.tryEscape();
       else if (what === 'lever') this.pullLever();
       else if (what === 'ouija') this.seance();

@@ -107,6 +107,7 @@ On a phone, turn it sideways. Some buttons only appear when you need them.
 
 - 🏚️ **House tour:** walk the whole house and the grounds with no ghosts.
 - 🕯️ **Last Candle:** a bonus run down a cursed corridor. Dodge with `A` / `D`, jump with `Space`.
+- 🎹 **The piano:** play it in the music room upstairs. Tap the keys, or use the `Z`–`M` and `Q`–`I` rows; `Esc` gets you up.
 - 📖 **Her story:** there is a book in the library. Read how she became this.
 
 ---

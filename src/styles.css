@@ -413,3 +413,14 @@ td { padding: 4px 14px; border-bottom: 1px solid rgba(180,0,0,.45); text-align: 
 .r-wax { width: min(50vw, 320px); height: 12px; border: 1px solid rgba(232,221,198,.45); background: #000a; transform: skewX(-18deg); }
 .r-wax i { display: block; height: 100%; width: 100%; background: repeating-linear-gradient(90deg, #f0b24a 0 9px, #8a5410 9px 11px); box-shadow: 0 0 12px #ff9a20; }
 .r-tip { position: absolute; bottom: calc(14px + var(--safe-b)); left: 0; right: 0; text-align: center; font-size: 13px; opacity: .7; }
+
+/* the grand piano, full screen */
+.screen.piano { background: radial-gradient(circle at 50% 20%, #2a0505, #000 75%); justify-content: space-between; gap: 8px; padding: 10px calc(10px + var(--safe-r)) calc(10px + var(--safe-b, 0px)) calc(10px + var(--safe-l)); overflow: hidden; touch-action: none; }
+.piano .drip-title { margin: 0; }
+.piano .keybed { position: relative; flex: 1 1 0; width: 100%; max-height: 66vh; border-top: 14px solid #12070a; box-shadow: 0 -2px 0 #7a1010, 0 18px 40px #000; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.pkey { position: absolute; top: 0; box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; border-radius: 0 0 6px 6px; font: 13px 'Special Elite', serif; }
+.pkey.white { height: 100%; background: linear-gradient(#cfc3ac, #f4ecda 12%, #e9dfc8); border: 1px solid #3a2a22; color: #6a5a48; box-shadow: inset 0 -8px 0 #b7a98e; }
+.pkey.black { height: 60%; z-index: 1; background: linear-gradient(90deg, #050304, #2a2226 45%, #0b0709); border: 1px solid #000; color: #b9a9b0; box-shadow: 0 5px 6px #0009, inset 0 -7px 0 #000; }
+.pkey.white.down { background: linear-gradient(#e0b9a0, #ff9a80); box-shadow: inset 0 -3px 0 #a0463a; }
+.pkey.black.down { background: linear-gradient(#3a0505, #b01010); box-shadow: inset 0 -3px 0 #400; }
+.pkey small { pointer-events: none; }
