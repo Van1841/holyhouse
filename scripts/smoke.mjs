@@ -190,9 +190,11 @@ try {
   });
   await sleep(700);
   await t.shot('aim');
+  // she has been wandering: back onto the line of fire
+  await ev(() => window.__mm.game.ghost.pos.set(0, 0, -9));
   await t.page.keyboard.press('KeyG');
   await sleep(1200);
-  const shot = await ev(() => ({ dead: window.__mm.game.ghost.dead, ammo: window.__mm.game.gun.ammo }));
+  const shot = await ev(() => { const g = window.__mm.game; return { dead: g.ghost.dead, ammo: g.gun.ammo, state: window.__mm.state, night: g.state, locked: g.player.locked, enabled: g.input.enabled, hidden: !!g.hiding.at, wait: g.gun.wait, level: g.levelId, z: g.ghost.pos.z, vis: g.ghost.group.visible, st: g.ghost.state }; });
   if (!(shot.dead > 100) || shot.ammo !== 2) throw new Error('gun did not put her down ' + JSON.stringify(shot));
   await t.shot('ghost_down');
   step(`gun: down for ${Math.round(shot.dead)}s, ${shot.ammo} bullets left`);
