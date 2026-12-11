@@ -19,8 +19,8 @@ function dining(m) {
   const r = m.rooms.dining;
   const b = r.b;
   const g = r.group;
-  chandelier(m, 'dining', 11, 6, { drop: 1.4, size: 1.05, intensity: 22, distance: 13 });
-  chandelier(m, 'dining', 15.5, 6, { drop: 1.4, size: 1.05, intensity: 22, distance: 13 });
+  chandelier(m, 'dining', 11, 6, { drop: 1.4, size: 1.05, intensity: 9, distance: 13 });
+  chandelier(m, 'dining', 15.5, 6, { drop: 1.4, size: 1.05, intensity: 9, distance: 13 });
   b.plane(M.rug(), 5, 10, 13.25, 0.012, 6, -Math.PI / 2, Math.PI / 2);
   // the long table, still laid for a feast
   const t = new Prop(m, 'dining', 13.25, 6);
