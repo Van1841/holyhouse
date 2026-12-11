@@ -1,0 +1,8 @@
+node_modules/
+dist/
+screenshots/
+*.apk
+
+# store bundles and original art stay on this computer
+*.aab
+art_source/

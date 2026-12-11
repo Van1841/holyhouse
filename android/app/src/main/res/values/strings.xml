@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Holy House</string>
+    <string name="title_activity_main">Holy House</string>
+    <string name="package_name">com.holyhouse.game</string>
+    <string name="custom_url_scheme">com.holyhouse.game</string>
+</resources>

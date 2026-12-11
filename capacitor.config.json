@@ -1,0 +1,7 @@
+{
+  "appId": "com.holyhouse.game",
+  "appName": "Holy House",
+  "webDir": "dist",
+  "backgroundColor": "#0a0000",
+  "android": { "backgroundColor": "#0a0000" }
+}
